@@ -1,6 +1,6 @@
 cask "shotbar" do
   version "1.0.0"
-  sha256 "__DMG_SHA256__"
+  sha256 "414cd2c28cdb23e6c4268250c9b0d88b79a9009fe7d7ffc1ab52f0e3cad73f00"
 
   url "https://github.com/Retromadee/ShotBar/releases/download/v#{version}/ShotBar-#{version}.dmg"
   name "ShotBar"
