@@ -17,8 +17,18 @@ swift scripts/make-icon.swift build >/dev/null
 iconutil -c icns build/AppIcon.iconset -o "$APP/Contents/Resources/AppIcon.icns"
 rm -rf build/AppIcon.iconset
 
-# Ad-hoc signature (no Apple Developer ID). Gatekeeper asks once on first open.
-codesign --force --deep --sign - "$APP"
+# No Apple Developer ID, so Gatekeeper asks once on first open. Sign with the local certificate from
+# snap-assist/scripts/setup-signing.sh when it's on this Mac: the signature then stays the same across
+# versions, so Screen Recording permission survives updates. Otherwise ad-hoc.
+KEYCHAIN="$HOME/Library/Application Support/SnapAssist/Signing/SnapAssist.keychain-db"
+SIGN="-"
+if [ -f "$KEYCHAIN" ]; then
+  security unlock-keychain -p snapassist "$KEYCHAIN" >/dev/null 2>&1 || true
+  HASH="$(security find-identity -p codesigning "$KEYCHAIN" | awk '/"Snap Assist Local Signing"/ { print $2; exit }')"
+  [ -n "$HASH" ] && SIGN="$HASH"
+fi
+codesign --force --sign "$SIGN" --identifier io.github.retromadee.shotbar "$APP"
+[ "$SIGN" = "-" ] && echo "Signed ad-hoc" || echo "Signed with the local certificate"
 
 # DMG: app + shortcut to /Applications
 STAGE=build/dmg && mkdir -p "$STAGE"

@@ -1,6 +1,6 @@
 cask "shotbar" do
-  version "1.0.0"
-  sha256 "414cd2c28cdb23e6c4268250c9b0d88b79a9009fe7d7ffc1ab52f0e3cad73f00"
+  version "1.1.0"
+  sha256 "adcfb53ffcb9b7685cd5336e4635ed9c57d03b468cdf6d85dcacc292a49b4cf5"
 
   url "https://github.com/Retromadee/ShotBar/releases/download/v#{version}/ShotBar-#{version}.dmg"
   name "ShotBar"
@@ -8,6 +8,8 @@ cask "shotbar" do
   homepage "https://github.com/Retromadee/ShotBar"
 
   depends_on macos: ">= :ventura"
+
+  auto_updates true
 
   app "ShotBar.app"
 

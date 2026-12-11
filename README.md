@@ -38,6 +38,10 @@ brew install --formula retromadee/shotbar/shotbar
 brew services start retromadee/shotbar/shotbar   # start now and at every login
 ```
 
+## Updates
+
+ShotBar checks for a new version at launch and once a day. When one is out, it shows what's new and offers **Install and Relaunch**: it downloads the update, checks it's signed with the same certificate, swaps it in and reopens. You can also use **Check for Updates…** in the menu. The check only asks GitHub for the latest release number; nothing about you is sent. Installed from source with Homebrew? Run `brew upgrade shotbar`.
+
 ## Screen Recording permission
 
 macOS requires Screen Recording permission for any app that takes screenshots. Without it, a capture only shows your desktop picture. The first time you take a screenshot, macOS asks for it. If you said no, open **System Settings › Privacy & Security › Screen & System Audio Recording**, turn on **ShotBar**, then quit and reopen ShotBar.
