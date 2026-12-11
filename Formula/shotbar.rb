@@ -1,8 +1,8 @@
 class Shotbar < Formula
   desc "Take screenshots from the macOS menu bar"
   homepage "https://github.com/Retromadee/ShotBar"
-  url "https://github.com/Retromadee/ShotBar/archive/refs/tags/v1.0.0.tar.gz"
-  sha256 "e07f4be57925a1656845c2d7411d9578c2bddc04a821b854c3ff7a5f2543a111"
+  url "https://github.com/Retromadee/ShotBar/archive/refs/tags/v1.1.0.tar.gz"
+  sha256 "4cabe1f6fba80391424edd4df056b70f21f9fddbb5495181a21884c148794dce"
   license "MIT"
 
   depends_on macos: :ventura
